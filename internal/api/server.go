@@ -54,11 +54,16 @@ func NewServer(cfg *config.Config, db *database.Database, logger *logrus.Logger)
 		})
 	}
 
+	// Create WebSocket hub
+	wsHub := websocket.NewHub()
+	go wsHub.Run()
+
 	server := &Server{
 		config:   cfg,
 		database: db,
 		logger:   logger,
 		router:   router,
+		wsHub:    wsHub,
 	}
 
 	// Setup routes
