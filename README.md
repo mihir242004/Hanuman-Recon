@@ -48,7 +48,7 @@ An all-in-one reconnaissance platform that combines network scanning, web reconn
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-org/Hanuman-Recon.git
+git clone https://github.com/mihir242004/Hanuman-Recon.git
 cd Hanuman-Recon
 
 # Build the application
