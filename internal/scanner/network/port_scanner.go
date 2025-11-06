@@ -89,9 +89,10 @@ func (ps *PortScanner) ScanPorts(ctx context.Context, job *scanner.Job, target s
 // scanPort scans a single port using the specified technique
 func (ps *PortScanner) scanPort(ctx context.Context, target string, port int, technique string) PortResult {
 	result := PortResult{
-		Port:     port,
-		Protocol: "tcp",
-		State:    "closed",
+		IPAddress: target,
+		Port:      port,
+		Protocol:  "tcp",
+		State:     "closed",
 	}
 
 	targetAddr := fmt.Sprintf("%s:%d", target, port)
