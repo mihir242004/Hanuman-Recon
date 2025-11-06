@@ -193,6 +193,7 @@ func (ps *PortScanner) broadcastPortResult(job *scanner.Job, result PortResult) 
 
 // PortResult represents the result of a port scan
 type PortResult struct {
+	IPAddress    string        `json:"ip_address"`
 	Port         int           `json:"port"`
 	Protocol     string        `json:"protocol"`
 	State        string        `json:"state"` // "open", "closed", "filtered"
