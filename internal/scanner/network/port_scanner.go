@@ -110,10 +110,14 @@ func (ps *PortScanner) scanPort(ctx context.Context, target string, port int, te
 
 // connectScan performs a full TCP connect scan
 func (ps *PortScanner) connectScan(ctx context.Context, targetAddr string, port int) PortResult {
+	// Extract IP from targetAddr
+	host, _, _ := net.SplitHostPort(targetAddr)
+
 	result := PortResult{
-		Port:     port,
-		Protocol: "tcp",
-		State:    "closed",
+		IPAddress: host,
+		Port:      port,
+		Protocol:  "tcp",
+		State:     "closed",
 	}
 
 	dialer := &net.Dialer{
