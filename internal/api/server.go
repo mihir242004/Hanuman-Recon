@@ -9,6 +9,7 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/hanuman-recon/hanuman-recon/internal/config"
 	"github.com/hanuman-recon/hanuman-recon/internal/database"
+	"github.com/hanuman-recon/hanuman-recon/internal/websocket"
 	"github.com/sirupsen/logrus"
 )
 
