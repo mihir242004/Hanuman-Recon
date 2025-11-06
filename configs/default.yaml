@@ -1,0 +1,47 @@
+# Server Configuration
+server:
+  host: "127.0.0.1"
+  port: 8080
+  enable_cors: true
+  debug: false
+
+# Database Configuration
+database:
+  path: "~/.hanuman-recon/database.db"
+  max_connections: 10
+
+# Scanner Configuration
+scanner:
+  concurrent_scans: 3
+  timeout_network: 30s
+  timeout_web: 60s
+  timeout_domain: 30s
+
+  # Network Scanning
+  network:
+    default_ports: [22, 23, 53, 80, 135, 139, 443, 445, 993, 995, 1723, 3306, 3389, 5432, 5900]
+    scan_techniques: ["syn", "connect", "udp"]
+
+  # Web Scanning
+  web:
+    user_agents: ["Hanuman-Recon/1.0", "Mozilla/5.0 (compatible; ReconBot)"]
+    max_redirects: 5
+    verify_ssl: false
+
+  # Domain Intelligence
+  domain:
+    dns_servers: ["8.8.8.8", "1.1.1.1"]
+    whois_timeout: 10s
+    subdomain_wordlist: "~/.hanuman-recon/wordlists/subdomains.txt"
+
+# Export Configuration
+export:
+  output_directory: "~/.hanuman-recon/exports"
+  max_file_size: "100MB"
+
+# Logging Configuration
+logging:
+  level: "info"
+  file: "~/.hanuman-recon/logs/hanuman.log"
+  max_size: "50MB"
+  max_backups: 5
