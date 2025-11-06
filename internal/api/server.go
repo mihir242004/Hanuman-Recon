@@ -128,7 +128,9 @@ func (s *Server) setupRoutes() {
 	}
 
 	// WebSocket endpoint
-	s.router.GET("/ws", s.handleWebSocket)
+	s.router.GET("/ws", func(c *gin.Context) {
+		websocket.ServeWebSocket(s.wsHub, c.Writer, c.Request)
+	})
 
 	// Static files for web UI
 	s.router.Static("/static", "./web/static")
