@@ -1,6 +1,5 @@
-# If you prefer the allow list template instead of the deny list, see community template:
-# https://github.com/github/gitignore/blob/main/community/Golang/Go.AllowList.gitignore
-#
+# Hanuman-Recon .gitignore
+
 # Binaries for programs and plugins
 *.exe
 *.exe~
@@ -11,11 +10,8 @@
 # Test binary, built with `go test -c`
 *.test
 
-# Code coverage profiles and other test artifacts
+# Output of the go coverage tool, specifically when used with LiteIDE
 *.out
-coverage.*
-*.coverprofile
-profile.cov
 
 # Dependency directories (remove the comment below to include it)
 # vendor/
@@ -24,9 +20,111 @@ profile.cov
 go.work
 go.work.sum
 
-# env file
-.env
+# Code coverage profiles and other test artifacts
+coverage.*
+*.coverprofile
+profile.cov
+coverage.html
+coverage.xml
 
-# Editor/IDE
-# .idea/
-# .vscode/
+# Build directories
+bin/
+build/
+dist/
+
+# Environment variables
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+
+# Hanuman-Recon specific data directories
+.hanuman-recon/
+*.db
+*.sqlite
+*.sqlite3
+
+# Log files
+*.log
+logs/
+
+# Temporary files
+temp/
+tmp/
+*.tmp
+
+# Export files
+*.csv
+*.xml
+*.json.*
+*.pdf
+exports/
+
+# Wordlists and dictionaries
+wordlists/
+*.txt
+*.dict
+
+# Configuration files (if they contain sensitive data)
+config.yaml
+config.yml
+config.json
+
+# SSL certificates
+*.pem
+*.key
+*.crt
+*.csr
+
+# Editor directories and files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Backup files
+*.bak
+*.backup
+*.old
+
+# Performance profiling
+*.prof
+*.pprof
+*.cpu
+*.mem
+
+# Docker
+.dockerignore
+
+# Release archives
+*.tar.gz
+*.zip
+*.rar
+
+# Local development
+local/
+dev/
+sandbox/
+
+# Security and scan results
+results/
+scans/
+reports/
+
+# Database files
+*.db-shm
+*.db-wal
+
+# Air live reload
+tmp/
