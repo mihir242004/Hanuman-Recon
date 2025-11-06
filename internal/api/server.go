@@ -20,6 +20,7 @@ type Server struct {
 	logger     *logrus.Logger
 	router     *gin.Engine
 	httpServer *http.Server
+	wsHub      *websocket.Hub
 }
 
 // NewServer creates a new server instance
