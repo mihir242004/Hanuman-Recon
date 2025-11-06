@@ -64,6 +64,9 @@ func (s *Server) createScan(c *gin.Context) {
 
 	s.logger.Infof("Created new scan: %s (%s) for target: %s", scanID, req.Type, req.Target)
 
+	// Broadcast scan started notification
+	s.wsHub.BroadcastScanStarted(scanID, req.Target, req.Type)
+
 	c.JSON(http.StatusCreated, gin.H{
 		"scan_id": scanID,
 		"status":  "queued",
