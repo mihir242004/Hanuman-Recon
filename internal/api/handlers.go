@@ -217,6 +217,24 @@ func (s *Server) updateScan(c *gin.Context) {
 		return
 	}
 
+	// Broadcast progress update if status changed
+	if req.Status != nil {
+		currentTask := ""
+		if scan.Status == database.ScanStatusRunning {
+			currentTask = "Processing scan"
+		}
+		s.wsHub.BroadcastScanProgress(scanID, scan.Progress, scan.Status, currentTask)
+
+		// Broadcast completion or error
+		if scan.Status == database.ScanStatusCompleted {
+			// Get results count
+			results, _ := s.database.GetScanResults(scanID, "")
+			s.wsHub.BroadcastScanCompleted(scan, len(results))
+		} else if scan.Status == database.ScanStatusFailed && scan.ErrorMessage != nil {
+			s.wsHub.BroadcastScanError(scanID, *scan.ErrorMessage)
+		}
+	}
+
 	c.JSON(http.StatusOK, gin.H{
 		"message": "Scan updated successfully",
 		"scan":    scan,
